@@ -1119,11 +1119,20 @@
     fortuneBox.style.left = left + 'px';
     fortuneBox.style.top = top + 'px';
   }
+  var firstFortuneShown = false;
   function showFortune() {
     if (!fortuneBox) return;
     clearTimeout(fortuneTimer);
     clearTimeout(fortuneCycleTimer);
-    var text = pickFortune();
+    var text;
+    if (!firstFortuneShown) {
+      text = "I am the wandering glitch -- catch me if you can.";
+      var idx = FORTUNES.indexOf(text);
+      if (idx !== -1) lastFortuneIdx = idx;
+      firstFortuneShown = true;
+    } else {
+      text = pickFortune();
+    }
     fortuneBox.textContent = text;
     fortuneBox.style.visibility = 'hidden';
     fortuneBox.classList.add('show');
