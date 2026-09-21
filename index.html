@@ -1199,7 +1199,22 @@
     function scheduleNext() {
       setTimeout(runGlitch, 5000);
     }
-    var SCRAMBLE_CHARS = '\u2588\u2593\u2592\u2591<>/\\|#$%&*01?+=\u25c6\u25a0\u2699';
+    var GLYPH_MAP = {
+      a: 'aаΑａ\u0251', b: 'bΒｂß\u0184', c: 'cϹⅭｃ¢', d: 'dᎠⅮｄ\u0189',
+      e: 'eеЕｅℰ', f: 'fϜｆ', g: 'gԌɢｇ', h: 'hΗｈʜ', i: 'iΙіｉℐ',
+      j: 'jЈｊ', k: 'kΚｋ', l: 'lⅬｌℓ', m: 'mΜｍℳ', n: 'nＮｎℕ',
+      o: 'oОΟｏ0Ø', p: 'pРΡｐ', q: 'qＱｑ', r: 'rＲｒℝ', s: 'sЅѕｓ§',
+      t: 'tТΤｔ', u: 'uＵｕՍ', v: 'vѴѵｖ', w: 'wԜｗ', x: 'xХхｘ×',
+      y: 'yＹｙУ', z: 'zＺｚΖ',
+      '0': '0Ｏ০', '1': '1Ｉｌ', '2': '2Ζ', '3': '3Ｅ', '4': '4Ａ',
+      '5': '5Ѕ', '6': '6ｂ', '7': '7Ｔ', '8': '8Ｂ', '9': '9ｇ'
+    };
+    var SCRAMBLE_CHARS = '\u2588\u2593\u2592\u2591<>/\\|#$%&*?+=\u25c6\u25a0\u2699';
+    function glyphFor(c) {
+      var variants = GLYPH_MAP[c.toLowerCase()];
+      if (!variants) return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+      return variants[Math.floor(Math.random() * variants.length)];
+    }
     function scrambleText(el, duration) {
       if (el.children.length > 0) return;
       var original = el.textContent;
@@ -1209,7 +1224,7 @@
       var iv = setInterval(function () {
         el.textContent = original.split('').map(function (c) {
           if (c === ' ' || c === '\u00a0') return c;
-          return Math.random() < 0.55 ? SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)] : c;
+          return Math.random() < 0.55 ? glyphFor(c) : c;
         }).join('');
       }, 60);
       setTimeout(function () {
