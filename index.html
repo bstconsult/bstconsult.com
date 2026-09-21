@@ -1216,10 +1216,11 @@
       if (!variants) return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
       return variants[Math.floor(Math.random() * variants.length)];
     }
-    function scrambleText(el, duration) {
-      if (el.children.length > 0) return;
+    var glitchBusy = false;
+    function scrambleText(el, duration, onDone) {
+      if (el.children.length > 0) { if (onDone) onDone(); return; }
       var original = el.textContent;
-      if (!original || !original.trim()) return;
+      if (!original || !original.trim()) { if (onDone) onDone(); return; }
       var ariaLive = el.hasAttribute('aria-hidden');
       if (!ariaLive) el.setAttribute('aria-hidden', 'true');
       var len = original.length;
@@ -1228,6 +1229,15 @@
       var tick = 120;
       var sweepTime = (len + waveWidth + 1) * tick;
       duration = Math.max(duration, sweepTime);
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        clearInterval(iv);
+        el.textContent = original;
+        if (!ariaLive) el.removeAttribute('aria-hidden');
+        if (onDone) onDone();
+      }
       var iv = setInterval(function () {
         el.textContent = original.split('').map(function (c, i) {
           if (c === ' ' || c === '\u00a0') return c;
@@ -1235,27 +1245,20 @@
           return c;
         }).join('');
         pos++;
-        if (pos > len) {
-          clearInterval(iv);
-          el.textContent = original;
-          if (!ariaLive) el.removeAttribute('aria-hidden');
-        }
+        if (pos > len) finish();
       }, tick);
-      setTimeout(function () {
-        clearInterval(iv);
-        el.textContent = original;
-        if (!ariaLive) el.removeAttribute('aria-hidden');
-      }, duration);
+      setTimeout(finish, duration);
     }
     function runGlitch() {
-      if (window.BST_MOTION_OFF) { scheduleNext(); return; }
+      if (window.BST_MOTION_OFF || glitchBusy) { scheduleNext(); return; }
       var all = document.querySelectorAll(selector);
       var nodes = Array.prototype.filter.call(all, isInViewport);
       if (nodes.length) {
         var el = nodes[Math.floor(Math.random() * nodes.length)];
+        glitchBusy = true;
         el.classList.add('glitch-flicker');
-        scrambleText(el, 2000);
         setTimeout(function () { el.classList.remove('glitch-flicker'); }, 2000);
+        scrambleText(el, 2000, function () { glitchBusy = false; });
       }
       scheduleNext();
     }
