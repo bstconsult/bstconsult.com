@@ -622,7 +622,7 @@
         <button type="button" data-size="l" aria-pressed="false" title="Large text">A</button>
       </div>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme">&#9744;</button>
-      <button type="button" id="motion-toggle" class="theme-toggle" aria-pressed="false" aria-label="Turn off animations" title="Toggle animations">&#10047;</button>
+      <button type="button" id="motion-toggle" class="theme-toggle" aria-pressed="false" aria-label="Turn off animations" title="Toggle animations">&#9208;</button>
     </nav>
   </div>
 </header>
@@ -974,6 +974,7 @@
     root.classList.toggle('motion-off', off);
     motionBtn.setAttribute('aria-pressed', off ? 'true' : 'false');
     motionBtn.classList.toggle('active', off);
+    motionBtn.innerHTML = off ? '&#9654;' : '&#9208;';
     motionBtn.setAttribute('aria-label', off ? 'Turn animations on' : 'Turn off animations');
     if (save) store('bst-motion', off ? 'off' : 'on');
   }
