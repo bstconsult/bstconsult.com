@@ -1074,15 +1074,10 @@
     if (!fortuneBox) return;
     var rect = invader.getBoundingClientRect();
     var vw = window.innerWidth;
-    fortuneBox.classList.remove('arrow-top');
     var bw = fortuneBox.offsetWidth, bh = fortuneBox.offsetHeight;
     var left = rect.left + rect.width / 2 - 24;
     left = Math.max(8, Math.min(left, vw - bw - 8));
-    var top = rect.top - bh - 14;
-    if (top < 8) {
-      top = rect.bottom + 14;
-      fortuneBox.classList.add('arrow-top');
-    }
+    var top = Math.max(8, rect.top - bh - 14);
     fortuneBox.style.left = left + 'px';
     fortuneBox.style.top = top + 'px';
   }
@@ -1195,13 +1190,20 @@
 
   (function randomGlitch() {
     var selector = 'h1, h2.section-title, h3, .service-card p, .about p, .facts dd, li, .contact-email, .brand span';
+    function isInViewport(el) {
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      return r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+    }
     function scheduleNext() {
-      var delay = 4000 + Math.random() * 7000;
+      var delay = 2200 + Math.random() * 4000;
       setTimeout(runGlitch, delay);
     }
     function runGlitch() {
       if (window.BST_MOTION_OFF) { scheduleNext(); return; }
-      var nodes = document.querySelectorAll(selector);
+      var all = document.querySelectorAll(selector);
+      var nodes = Array.prototype.filter.call(all, isInViewport);
       if (nodes.length) {
         var el = nodes[Math.floor(Math.random() * nodes.length)];
         el.classList.add('glitch-flicker');
