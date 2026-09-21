@@ -341,7 +341,7 @@
 
   .stack-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 28px 32px;
   }
   .stack-group h3 {
@@ -358,6 +358,7 @@
     font-size: 14.5px;
     color: var(--text);
     padding: 4px 0;
+    white-space: nowrap;
   }
   .tag-list li::before { content: "› "; color: var(--accent); }
 
@@ -519,8 +520,8 @@
         <h3>Kubernetes that your team can actually operate</h3>
         <p>Cluster design, upgrades, multi-tenant setups and CI/CD pipelines built so deploys are boring and rollbacks are one command.</p>
         <ul>
-          <li>Cluster bootstrap &amp; upgrades (EKS, GKE, kubeadm, k3s)</li>
-          <li>Helm charts, GitOps (Argo CD / Flux)</li>
+          <li>Cluster bootstrap &amp; upgrades (EKS, GKE, kubeadm,&nbsp;k3s)</li>
+          <li>Helm charts, GitOps (Argo CD&nbsp;/&nbsp;Flux)</li>
           <li>Autoscaling, resource limits, cost tuning</li>
           <li>Ingress, service mesh, network policy</li>
         </ul>
@@ -534,7 +535,7 @@
           <li>AWS architecture &amp; cost review</li>
           <li>Terraform / Ansible infrastructure-as-code</li>
           <li>Migration from bare metal or legacy hosting</li>
-          <li>Network &amp; firewall design (Cisco, Nortel)</li>
+          <li>Network &amp; firewall design (Cisco,&nbsp;Nortel)</li>
         </ul>
       </div>
 
@@ -545,7 +546,7 @@
         <ul>
           <li>Proxmox VE &amp; VMware vSphere/ESXi clusters</li>
           <li>KVM/libvirt and Hyper-V virtualization</li>
-          <li>Shared storage (Ceph, ZFS, iSCSI/NFS) &amp; HA/failover</li>
+          <li>Shared storage (Ceph, ZFS,&nbsp;iSCSI/NFS) &amp; HA/failover</li>
           <li>Rack design, colo migration, hybrid on-prem/cloud</li>
         </ul>
       </div>
@@ -556,9 +557,9 @@
         <p>Postgres is our home turf: from schema design and query tuning to replication topologies and zero-downtime migrations.</p>
         <ul>
           <li>Postgres performance tuning &amp; indexing</li>
-          <li>Replication, failover, backup strategy (WAL-G, pgBackRest)</li>
+          <li>Replication, failover, backup strategy (WAL-G,&nbsp;pgBackRest)</li>
           <li>Schema design &amp; migration planning</li>
-          <li>Connection pooling &amp; capacity planning (PgBouncer)</li>
+          <li>Connection pooling &amp; capacity planning&nbsp;(PgBouncer)</li>
         </ul>
       </div>
 
@@ -568,7 +569,7 @@
         <p>We wire up metrics, logs and traces into dashboards and alerts that point at the actual failure, not a wall of noise.</p>
         <ul>
           <li>Prometheus / Grafana / Loki stacks</li>
-          <li>Alerting design (SLOs, error budgets, on-call routing)</li>
+          <li>Alerting design (SLOs, error budgets, on-call&nbsp;routing)</li>
           <li>Distributed tracing for Kubernetes workloads</li>
           <li>Incident postmortems &amp; runbook creation</li>
         </ul>
@@ -615,7 +616,7 @@
           <div class="stack-group">
             <h3>cloud &amp; orchestration</h3>
             <ul class="tag-list">
-              <li>AWS (EC2, S3, RDS, EKS)</li>
+              <li>AWS (EC2, S3, RDS,&nbsp;EKS)</li>
               <li>Kubernetes</li>
               <li>Docker</li>
               <li>Terraform / Ansible</li>
