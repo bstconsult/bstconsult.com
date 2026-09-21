@@ -263,10 +263,70 @@
   }
   .cta.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
-  .hero-stats div { font-family: var(--mono); }
-  .hero-stats .num { font-size: 26px; color: var(--text); font-weight: 700; }
-  .hero-stats .label { font-size: 13px; color: var(--text-dimmer); margin-top: 2px; }
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    background: #05130c;
+    border: 1px solid #14351f;
+    border-radius: 6px;
+    padding: 18px 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.6);
+  }
+  html[data-theme="light"] .hero-stats {
+    background: #08170f;
+    border-color: #1b3a24;
+  }
+  .hero-stats::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  .hero-stats > div {
+    flex: 1 1 160px;
+    padding: 0 24px;
+    border-right: 1px dashed #1f4a2c;
+  }
+  .hero-stats > div:last-child { border-right: none; }
+  .hero-stats .num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #6dffb0;
+    text-shadow: 0 0 6px rgba(109,255,176,0.65), 0 0 1px rgba(109,255,176,0.9);
+    letter-spacing: 1px;
+  }
+  .hero-stats .label {
+    font-size: 12px;
+    color: #4aa878;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  .hero-stats .label::before { content: "> "; opacity: 0.7; }
+  .hero-stats > div:last-child .label::after {
+    content: "_";
+    animation: term-blink 1s steps(1) infinite;
+  }
+  @keyframes term-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stats > div:last-child .label::after { animation: none; }
+  }
+  @media (max-width: 620px) {
+    .hero-stats > div { border-right: none; border-bottom: 1px dashed #1f4a2c; padding: 10px 16px; flex: 1 1 100%; }
+    .hero-stats > div:last-child { border-bottom: none; }
+  }
 
   section.body-section { padding: 76px 0; border-bottom: 1px solid var(--line); }
   section.body-section:last-of-type { border-bottom: none; }
