@@ -1231,7 +1231,11 @@
           return c;
         }).join('');
         pos++;
-        if (pos > len + waveWidth) pos = -waveWidth;
+        if (pos > len) {
+          clearInterval(iv);
+          el.textContent = original;
+          if (!ariaLive) el.removeAttribute('aria-hidden');
+        }
       }, 120);
       setTimeout(function () {
         clearInterval(iv);
