@@ -1238,7 +1238,8 @@
       var waveWidth = 1;
       var pos = -waveWidth;
       var tick = 120;
-      var sweepTime = (len + waveWidth + 1) * tick;
+      var stopPos = 1 + Math.floor(Math.random() * len);
+      var sweepTime = (stopPos + waveWidth + 1) * tick;
       duration = Math.max(duration, sweepTime);
       var done = false;
       function finish() {
@@ -1256,7 +1257,7 @@
           return c;
         }).join('');
         pos++;
-        if (pos > len) finish();
+        if (pos > stopPos) finish();
       }, tick);
       setTimeout(finish, duration);
     }
