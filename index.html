@@ -1077,6 +1077,7 @@
     "God is real, unless declared integer."
   ];
   var fortuneTimer = null;
+  var fortuneCycleTimer = null;
   var fortuneActive = false;
   function positionFortune() {
     if (!fortuneBox) return;
@@ -1092,6 +1093,7 @@
   function showFortune() {
     if (!fortuneBox) return;
     clearTimeout(fortuneTimer);
+    clearTimeout(fortuneCycleTimer);
     var text = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
     fortuneBox.textContent = text;
     fortuneBox.style.visibility = 'hidden';
@@ -1103,6 +1105,7 @@
       fortuneBox.classList.remove('show');
       fortuneActive = false;
     }, 5000);
+    fortuneCycleTimer = setTimeout(showFortune, 10000);
   }
 
   var descending = true;
@@ -1183,7 +1186,7 @@
     var cy = (rect.top + rect.height / 2) / fontScale;
     explode(cx, cy);
     invader.classList.add('hidden');
-    if (fortuneBox) { fortuneBox.classList.remove('show'); fortuneActive = false; clearTimeout(fortuneTimer); }
+    if (fortuneBox) { fortuneBox.classList.remove('show'); fortuneActive = false; clearTimeout(fortuneTimer); clearTimeout(fortuneCycleTimer); }
     setTimeout(function () { respawn(); }, 2200);
   });
 
