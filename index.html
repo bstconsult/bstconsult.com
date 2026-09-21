@@ -314,14 +314,17 @@
     text-transform: uppercase;
     letter-spacing: 1.2px;
   }
-  .hero-stats .label::before { content: "> "; opacity: 0.7; }
-  .hero-stats > div:last-child .label::after {
-    content: "_";
+  .hero-stats .num::before { content: attr(data-tw); }
+  .hero-stats .label::before { content: "> " attr(data-tw); opacity: 0.7; }
+  .hero-stats.tw-js .num::before { content: ""; }
+  .hero-stats.tw-js .label::before { content: "> "; opacity: 0.7; }
+  .tw-cursor {
+    display: inline-block;
     animation: term-blink 1s steps(1) infinite;
   }
   @keyframes term-blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .hero-stats > div:last-child .label::after { animation: none; }
+    .tw-cursor { animation: none; }
   }
   @media (max-width: 620px) {
     .hero-stats > div { border-right: none; border-bottom: 1px dashed #1f4a2c; padding: 10px 16px; flex: 1 1 100%; }
@@ -554,10 +557,10 @@
         <a class="cta" href="mailto:info@bstconsult.com">Book a technical review</a>
         <a class="cta ghost" href="#services">see what we do</a>
       </div>
-      <div class="hero-stats">
-        <div><div class="num">2010</div><div class="label">operating since</div></div>
-        <div><div class="num">24</div><div class="label">technologies in active use</div></div>
-        <div><div class="num">senior-only</div><div class="label">every engagement</div></div>
+      <div class="hero-stats" id="hero-stats">
+        <div><div class="num" data-tw="2010"></div><div class="label" data-tw="operating since"></div></div>
+        <div><div class="num" data-tw="24"></div><div class="label" data-tw="technologies in active use"></div></div>
+        <div><div class="num" data-tw="senior-only"></div><div class="label" data-tw="every engagement"></div></div>
       </div>
     </div>
     <div class="hero-logo">
@@ -886,6 +889,48 @@
   sizeBtns.forEach(function (b) {
     b.addEventListener('click', function () { applySize(b.getAttribute('data-size'), true); });
   });
+
+  (function typewriterStats() {
+    var box = document.getElementById('hero-stats');
+    if (!box) return;
+    var fields = Array.prototype.slice.call(box.querySelectorAll('[data-tw]'));
+    var reduceType = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.classList.add('tw-js');
+
+    if (reduceType) {
+      fields.forEach(function (el) { el.textContent = el.getAttribute('data-tw'); });
+      return;
+    }
+
+    var cursor = document.createElement('span');
+    cursor.className = 'tw-cursor';
+    cursor.textContent = '_';
+
+    var fi = 0;
+    function typeField() {
+      if (fi >= fields.length) return;
+      var el = fields[fi];
+      var full = el.getAttribute('data-tw');
+      var ci = 0;
+      el.textContent = '';
+      el.appendChild(cursor);
+      (function typeChar() {
+        if (ci < full.length) {
+          cursor.insertAdjacentText('beforebegin', full[ci]);
+          ci++;
+          setTimeout(typeChar, 24 + Math.random() * 35);
+        } else {
+          fi++;
+          if (fi < fields.length) {
+            setTimeout(typeField, 220);
+          } else {
+            el.appendChild(cursor);
+          }
+        }
+      })();
+    }
+    setTimeout(typeField, 450);
+  })();
 
   var invader = document.getElementById('invader');
   var particleLayer = document.getElementById('invader-particles');
