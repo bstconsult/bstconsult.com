@@ -539,6 +539,18 @@
       </div>
 
       <div class="service-card">
+        <span class="tag">Data center &amp; virtualization</span>
+        <h3>Custom-built data centers, virtualized the right way</h3>
+        <p>From rack planning to a running hypervisor cluster: on-prem and colo builds with Proxmox, VMware or KVM, sized for what you actually run.</p>
+        <ul>
+          <li>Proxmox VE &amp; VMware vSphere/ESXi clusters</li>
+          <li>KVM/libvirt and Hyper-V virtualization</li>
+          <li>Shared storage (Ceph, ZFS, iSCSI/NFS) &amp; HA/failover</li>
+          <li>Rack design, colo migration, hybrid on-prem/cloud</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
         <span class="tag">Databases</span>
         <h3>Schemas, replication and queries that scale</h3>
         <p>Postgres is our home turf: from schema design and query tuning to replication topologies and zero-downtime migrations.</p>
@@ -607,6 +619,15 @@
               <li>Kubernetes</li>
               <li>Docker</li>
               <li>Terraform / Ansible</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>virtualization &amp; data center</h3>
+            <ul class="tag-list">
+              <li>Proxmox VE</li>
+              <li>VMware vSphere / ESXi</li>
+              <li>KVM / libvirt</li>
+              <li>Ceph / ZFS storage</li>
             </ul>
           </div>
           <div class="stack-group">
@@ -788,8 +809,11 @@
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
   });
 
+  var fontScale = 1;
+  var FONT_SCALES = { s: 1, m: 1.12, l: 1.25 };
   function applySize(size, save) {
     root.setAttribute('data-fontsize', size);
+    fontScale = FONT_SCALES[size] || 1;
     sizeBtns.forEach(function (b) {
       var on = b.getAttribute('data-size') === size;
       b.classList.toggle('active', on);
@@ -878,7 +902,9 @@
 
   invader.addEventListener('click', function (e) {
     var rect = invader.getBoundingClientRect();
-    explode(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    var cx = (rect.left + rect.width / 2) / fontScale;
+    var cy = (rect.top + rect.height / 2) / fontScale;
+    explode(cx, cy);
     invader.classList.add('hidden');
     setTimeout(function () { respawn(); }, 2200);
   });
