@@ -1199,6 +1199,25 @@
     function scheduleNext() {
       setTimeout(runGlitch, 5000);
     }
+    var SCRAMBLE_CHARS = '\u2588\u2593\u2592\u2591<>/\\|#$%&*01?+=\u25c6\u25a0\u2699';
+    function scrambleText(el, duration) {
+      if (el.children.length > 0) return;
+      var original = el.textContent;
+      if (!original || !original.trim()) return;
+      var ariaLive = el.hasAttribute('aria-hidden');
+      if (!ariaLive) el.setAttribute('aria-hidden', 'true');
+      var iv = setInterval(function () {
+        el.textContent = original.split('').map(function (c) {
+          if (c === ' ' || c === '\u00a0') return c;
+          return Math.random() < 0.55 ? SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)] : c;
+        }).join('');
+      }, 60);
+      setTimeout(function () {
+        clearInterval(iv);
+        el.textContent = original;
+        if (!ariaLive) el.removeAttribute('aria-hidden');
+      }, duration);
+    }
     function runGlitch() {
       if (window.BST_MOTION_OFF) { scheduleNext(); return; }
       var all = document.querySelectorAll(selector);
@@ -1206,12 +1225,14 @@
       if (nodes.length) {
         var el = nodes[Math.floor(Math.random() * nodes.length)];
         el.classList.add('glitch-flicker');
+        scrambleText(el, 2000);
         setTimeout(function () { el.classList.remove('glitch-flicker'); }, 2000);
         if (Math.random() < 0.3) {
           var el2 = nodes[Math.floor(Math.random() * nodes.length)];
           if (el2 !== el) {
             setTimeout(function () {
               el2.classList.add('glitch-flicker');
+              scrambleText(el2, 2000);
               setTimeout(function () { el2.classList.remove('glitch-flicker'); }, 2000);
             }, 90);
           }
