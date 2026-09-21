@@ -1223,15 +1223,15 @@
       if (!ariaLive) el.setAttribute('aria-hidden', 'true');
       var len = original.length;
       var waveWidth = 3 + Math.floor(Math.random() * 2);
-      var pos = len + waveWidth;
+      var pos = -waveWidth;
       var iv = setInterval(function () {
         el.textContent = original.split('').map(function (c, i) {
           if (c === ' ' || c === '\u00a0') return c;
-          if (i <= pos && i > pos - waveWidth) return glyphFor(c);
+          if (i >= pos && i < pos + waveWidth) return glyphFor(c);
           return c;
         }).join('');
-        pos--;
-        if (pos < -waveWidth) pos = len + waveWidth;
+        pos++;
+        if (pos > len + waveWidth) pos = -waveWidth;
       }, 120);
       setTimeout(function () {
         clearInterval(iv);
