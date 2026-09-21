@@ -1226,7 +1226,7 @@
           if (c === ' ' || c === '\u00a0') return c;
           return Math.random() < 0.55 ? glyphFor(c) : c;
         }).join('');
-      }, 60);
+      }, 120);
       setTimeout(function () {
         clearInterval(iv);
         el.textContent = original;
