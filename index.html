@@ -806,10 +806,19 @@
   var particleLayer = document.getElementById('invader-particles');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var descending = true;
+  var descendTargetY = 150;
+  var marchDir = 1;
+
   function respawn() {
-    var w = window.innerWidth, h = window.innerHeight;
-    invader.style.left = (20 + Math.random() * Math.max(0, w - 100)) + 'px';
-    invader.style.top = (80 + Math.random() * Math.max(0, h - 200)) + 'px';
+    var w = window.innerWidth;
+    x = 20 + Math.random() * Math.max(0, w - 84);
+    y = -80;
+    descendTargetY = 100 + Math.random() * 140;
+    descending = true;
+    marchDir = Math.random() > 0.5 ? 1 : -1;
+    invader.style.left = x + 'px';
+    invader.style.top = y + 'px';
     invader.classList.remove('hidden');
   }
 
@@ -827,9 +836,20 @@
     if (!reduceMotion && !invader.classList.contains('hidden')) {
       var w = window.innerWidth, h = window.innerHeight;
       var rect = invader.getBoundingClientRect();
-      x += vx; y += vy;
-      if (x <= 0 || x + rect.width >= w) { vx *= -1; x = Math.max(0, Math.min(x, w - rect.width)); }
-      if (y <= 56 || y + rect.height >= h) { vy *= -1; y = Math.max(56, Math.min(y, h - rect.height)); }
+      if (descending) {
+        y += 2.2;
+        x += marchDir * 0.6;
+        if (x <= 0 || x + rect.width >= w) { marchDir *= -1; x = Math.max(0, Math.min(x, w - rect.width)); }
+        if (y >= descendTargetY) {
+          y = descendTargetY;
+          descending = false;
+          initMotion();
+        }
+      } else {
+        x += vx; y += vy;
+        if (x <= 0 || x + rect.width >= w) { vx *= -1; x = Math.max(0, Math.min(x, w - rect.width)); }
+        if (y <= 56 || y + rect.height >= h) { vy *= -1; y = Math.max(56, Math.min(y, h - rect.height)); }
+      }
       invader.style.left = x + 'px';
       invader.style.top = y + 'px';
     }
@@ -860,11 +880,11 @@
     var rect = invader.getBoundingClientRect();
     explode(rect.left + rect.width / 2, rect.top + rect.height / 2);
     invader.classList.add('hidden');
-    setTimeout(function () { respawn(); initMotion(); }, 2200);
+    setTimeout(function () { respawn(); }, 2200);
   });
 
   respawn();
-  initMotion();
+  if (reduceMotion) { descending = false; y = descendTargetY; invader.style.top = y + 'px'; }
   if (!reduceMotion) requestAnimationFrame(tick);
   window.addEventListener('resize', function () {
     var rect = invader.getBoundingClientRect();
