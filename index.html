@@ -1080,6 +1080,14 @@
   var fortuneTimer = null;
   var fortuneCycleTimer = null;
   var fortuneActive = false;
+  var lastFortuneIdx = -1;
+  function pickFortune() {
+    if (FORTUNES.length < 2) return FORTUNES[0];
+    var idx;
+    do { idx = Math.floor(Math.random() * FORTUNES.length); } while (idx === lastFortuneIdx);
+    lastFortuneIdx = idx;
+    return FORTUNES[idx];
+  }
   function positionFortune() {
     if (!fortuneBox) return;
     var rect = invader.getBoundingClientRect();
@@ -1095,7 +1103,7 @@
     if (!fortuneBox) return;
     clearTimeout(fortuneTimer);
     clearTimeout(fortuneCycleTimer);
-    var text = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+    var text = pickFortune();
     fortuneBox.textContent = text;
     fortuneBox.style.visibility = 'hidden';
     fortuneBox.classList.add('show');
