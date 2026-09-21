@@ -1255,16 +1255,6 @@
         el.classList.add('glitch-flicker');
         scrambleText(el, 2000);
         setTimeout(function () { el.classList.remove('glitch-flicker'); }, 2000);
-        if (Math.random() < 0.3) {
-          var el2 = nodes[Math.floor(Math.random() * nodes.length)];
-          if (el2 !== el) {
-            setTimeout(function () {
-              el2.classList.add('glitch-flicker');
-              scrambleText(el2, 2000);
-              setTimeout(function () { el2.classList.remove('glitch-flicker'); }, 2000);
-            }, 90);
-          }
-        }
       }
       scheduleNext();
     }
