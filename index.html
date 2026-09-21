@@ -498,7 +498,18 @@
     color: var(--text-dimmer);
     font-family: var(--mono);
   }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer .footer-legal {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--text-dimmer);
+    line-height: 1.6;
+  }
+  @media (max-width: 620px) {
+    footer .footer-legal { line-height: 1.8; }
+  }
 
   @media (max-width: 760px) {
     .services { grid-template-columns: 1fr; }
@@ -849,9 +860,14 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 BST Consult</span>
-    <span>bstconsult.com</span>
+  <div class="wrap footer-inner">
+    <div class="footer-row">
+      <span>© 2026 BST Consult</span>
+      <span>bstconsult.com</span>
+    </div>
+    <div class="footer-legal">
+      BST Co Ltd &middot; Chaika, 48-B-32, Primorski, Varna 9000, Bulgaria &middot; VAT BG203388268 &middot; EIK 203388268
+    </div>
   </div>
 </footer>
 
