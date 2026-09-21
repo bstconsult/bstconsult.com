@@ -1224,6 +1224,9 @@
       var len = original.length;
       var waveWidth = 3 + Math.floor(Math.random() * 2);
       var pos = -waveWidth;
+      var tick = 120;
+      var sweepTime = (len + waveWidth + 1) * tick;
+      duration = Math.max(duration, sweepTime);
       var iv = setInterval(function () {
         el.textContent = original.split('').map(function (c, i) {
           if (c === ' ' || c === '\u00a0') return c;
@@ -1236,7 +1239,7 @@
           el.textContent = original;
           if (!ariaLive) el.removeAttribute('aria-hidden');
         }
-      }, 120);
+      }, tick);
       setTimeout(function () {
         clearInterval(iv);
         el.textContent = original;
