@@ -1113,7 +1113,58 @@
             setTimeout(typeField, 220);
           } else {
             el.appendChild(cursor);
+            setTimeout(cycleLabel, 5000 + Math.random() * 5000);
           }
+        }
+      })();
+    }
+    var CYCLE_LABELS = [
+      "every engagement",
+      "universal coverage",
+      "default involvement",
+      "continuous presence",
+      "full participation",
+      "embedded ownership",
+      "end-to-end accountability",
+      "mandatory inclusion",
+      "across-the-board",
+      "always-on expertise"
+    ];
+    var cycleIdx = 0;
+    var cycleEl = null;
+    var cycleText = '';
+    var statCols = box.querySelectorAll('.hero-stats-row > div');
+    if (statCols.length >= 3) {
+      cycleEl = statCols[2].querySelector('.label');
+      cycleText = cycleEl ? cycleEl.getAttribute('data-tw') : '';
+    }
+    function cycleLabel() {
+      if (!cycleEl || window.BST_MOTION_OFF) return;
+      var next = CYCLE_LABELS[(cycleIdx + 1) % CYCLE_LABELS.length];
+      cycleIdx = (cycleIdx + 1) % CYCLE_LABELS.length;
+      var cur = cycleText;
+      var i = cur.length;
+      function setText(t) {
+        cycleEl.textContent = t;
+        cycleEl.appendChild(cursor);
+      }
+      (function erase() {
+        if (i > 0) {
+          i--;
+          setText(cur.slice(0, i));
+          setTimeout(erase, 18 + Math.random() * 22);
+        } else {
+          var j = 0;
+          (function type() {
+            if (j < next.length) {
+              j++;
+              setText(next.slice(0, j));
+              setTimeout(type, 24 + Math.random() * 30);
+            } else {
+              cycleText = next;
+              setTimeout(cycleLabel, 5000 + Math.random() * 5000);
+            }
+          })();
         }
       })();
     }
