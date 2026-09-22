@@ -1125,6 +1125,14 @@
   var bolt = document.getElementById('invader-bolt');
   function reduceMotionNow() { return !!window.BST_MOTION_OFF; }
 
+  function invaderOnScreen() {
+    if (!invader || invader.classList.contains('hidden')) return false;
+    var r = invader.getBoundingClientRect();
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+  }
+
   function shootBolt(targetEl, onHit) {
     if (!bolt || !targetEl) { if (onHit) onHit(); return; }
     var from = invader.getBoundingClientRect();
@@ -1227,6 +1235,10 @@
     if (!fortuneBox) return;
     clearTimeout(fortuneTimer);
     clearTimeout(fortuneCycleTimer);
+    if (!invaderOnScreen()) {
+      fortuneCycleTimer = setTimeout(showFortune, 10000);
+      return;
+    }
     var text;
     if (!firstFortuneShown) {
       text = "I am the wandering glitch -- catch me if you can.";
