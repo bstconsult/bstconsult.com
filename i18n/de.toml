@@ -1,0 +1,286 @@
+# German (specs/i18n.md). Translated from en.toml; same keys.
+#
+# Values are plain text. The build escapes them, so write & and quotes as
+# they are. Write \u00a0 for a space that must not break.
+# Keys ending in _html are inserted as markup and may use only
+# <strong>...</strong> and <span class="mark">...</span>; write &amp; for &.
+# Allowed characters: ASCII and the German letters with umlaut and the
+# sharp s (make lint checks this).
+#
+# Navigation, eyebrow lines and other terminal-style labels are lower
+# case on purpose, as in the English version.
+
+[lang]
+name = "Deutsch"
+og_locale = "de_DE"
+
+[meta]
+title = "BST Consult - Infrastruktur auf AWS, Google Cloud & Azure, Kubernetes, Datenbanken & Security Engineering"
+description = "BST Consult: unabhängige Engineering-Beratung für Infrastruktur auf AWS, Google Cloud und Azure, Kubernetes-Plattformen, Datenbankbetrieb, Observability und Security-Hardening. Senior Engineers, die seit 2010 direkt mit den Teams ihrer Kunden arbeiten."
+keywords = "AWS Beratung, Google Cloud Beratung, Azure Beratung, Kubernetes Beratung, Datenbankadministration, Postgres Beratung, DevOps Beratung, Cloud-Infrastruktur, Observability, Security-Hardening, Infrastructure as Code"
+social_description = "Unabhängige Engineering-Beratung für Infrastruktur auf AWS, Google Cloud und Azure, Kubernetes, Datenbanken, Observability und Security. Senior Engineers seit 2010."
+twitter_title = "BST Consult - Cloud-Infrastruktur, Kubernetes, Datenbanken & Security Engineering"
+structured_description = "Unabhängige Engineering-Beratung für Infrastruktur auf AWS, Google Cloud und Azure, Kubernetes-Plattformen, Datenbankbetrieb, Observability und Security-Hardening."
+
+# Labels of the controls in the top bar. Most are read by screen readers
+# or shown as tooltips only.
+[ui]
+skip = "zum Inhalt springen"
+sections = "Abschnitte"
+language = "Sprache"
+font_size = "Schriftgröße"
+font_small = "Kleine Schrift"
+font_medium = "Mittlere Schrift"
+font_large = "Große Schrift"
+theme = "Farbschema wechseln"
+theme_menu = "farbschema"
+motion_off = "Animationen ausschalten"
+motion_on = "Animationen einschalten"
+motion_title = "Animationen umschalten"
+invader = "Fangen Sie den wandernden Glitch"
+
+# Keep these short: they share one line with the controls.
+[nav]
+services = "leistungen"
+stack = "stack"
+process = "ablauf"
+about = "über uns"
+contact = "kontakt"
+
+[hero]
+title_html = 'Wir halten Ihre Infrastruktur, Datenbanken und Kubernetes-Cluster am Laufen - leise, langweilig und <span class="mark">schwarz auf weiß belegt.</span>'
+lead = "BST Consult ist eine unabhängige Engineering-Beratung: Cloud-Infrastruktur, Kubernetes-Plattformen, Datenbankbetrieb, Observability und Security-Hardening - umgesetzt von Senior Engineers, die selbst den Pager tragen und mit 3 Uhr morgens längst ihren Frieden geschlossen haben. Keine Account Manager, keine Ersatzbank - seit 2010."
+cta = "Technisches Review anfragen"
+cta_secondary = "was wir machen"
+
+# The three statistics under the hero. Each is typed as number, then label.
+[hero.since]
+num = "2010"
+label = "aktiv seit"
+
+[hero.losses]
+num = "0"
+label = "Datenverluste in 16 Jahren"
+
+# The label of the third statistic cycles through this list; the first
+# entry is the one shown on load.
+[hero.senior]
+num = "senior-only"
+labels = [
+  "in jedem Projekt",
+  "flächendeckend",
+  "standardmäßig dabei",
+  "durchgehend präsent",
+  "volle Beteiligung",
+  "eingebaute Verantwortung",
+  "Verantwortung von A bis Z",
+  "verpflichtend inklusive",
+  "auf ganzer Linie",
+  "Expertise im Dauerbetrieb",
+]
+
+[services]
+eyebrow = "was wir tun"
+title = "Leistungen"
+sub = "Sieben Disziplinen, für die wir immer wieder gebucht werden. Jede funktioniert für sich allein oder als Teil eines größeren Projekts - ein bisschen wie ein Schweizer Taschenmesser, gepflegt von jemandem, der die Anleitung tatsächlich liest."
+
+[[services.cards]]
+tag = "Kubernetes & Platform Engineering"
+title = "Kubernetes, das Ihr Team wirklich betreiben kann"
+text = "Cluster-Design, Upgrades, mandantenfähige Setups und CI/CD-Pipelines - so gebaut, dass Deployments langweilig sind und ein Rollback ein einziger Befehl ist."
+items = [
+  "Cluster-Aufbau & Upgrades (EKS, GKE, kubeadm,\u00a0k3s)",
+  "Helm-Charts, GitOps (Argo CD\u00a0/\u00a0Flux)",
+  "Autoscaling, Ressourcenlimits, Kostenoptimierung",
+  "Ingress, Service Mesh, Network Policies",
+]
+
+[[services.cards]]
+tag = "Cloud & Infrastruktur"
+title = "Infrastructure as Code statt Stammeswissen"
+text = "AWS zuerst, dazu Produktionserfahrung mit Google Cloud und Azure - aber Nortel- und Cisco-Netze und FreeBSD-/Linux-Kisten haben wir schon betrieben, lange bevor \"Cloud\" das Standardwort für Infrastruktur wurde."
+items = [
+  "Architektur- und Kosten-Review für AWS, Google Cloud & Azure",
+  "Infrastructure as Code mit Terraform / Ansible",
+  "Migration von Bare Metal oder Alt-Hosting",
+  "Netzwerk- & Firewall-Design (Cisco,\u00a0Nortel)",
+]
+
+[[services.cards]]
+tag = "Rechenzentrum & Virtualisierung"
+title = "Maßgeschneiderte Rechenzentren, richtig virtualisiert"
+text = "Von der Rack-Planung bis zum laufenden Hypervisor-Cluster: On-Prem- und Colocation-Aufbauten mit Proxmox, VMware oder KVM, dimensioniert für das, was Sie tatsächlich betreiben - nicht für das, was Sie laut Herstellerfolien bis 2030 angeblich brauchen."
+items = [
+  "Proxmox-VE- & VMware-vSphere/ESXi-Cluster",
+  "Virtualisierung mit KVM/libvirt und Hyper-V",
+  "Shared Storage (Ceph, ZFS,\u00a0iSCSI/NFS) & HA/Failover",
+  "Rack-Design, Colocation-Umzug, Hybrid aus On-Prem und Cloud",
+]
+
+[[services.cards]]
+tag = "Datenbanken"
+title = "Schemas, Replikation und Abfragen, die skalieren"
+text = "Postgres ist unser Heimspiel: vom Schema-Design und Query-Tuning bis zu Replikationstopologien und Migrationen ohne Downtime."
+items = [
+  "Postgres-Performance-Tuning & Indexierung",
+  "Replikation, Failover, Backup-Strategie (WAL-G,\u00a0pgBackRest)",
+  "Schema-Design & Migrationsplanung",
+  "Connection Pooling & Kapazitätsplanung\u00a0(PgBouncer)",
+]
+
+[[services.cards]]
+tag = "Observability & Zuverlässigkeit"
+title = "Wissen, was kaputt ist, bevor es Ihre Kunden melden"
+text = "Wir verbinden Metriken, Logs und Traces zu Dashboards und Alarmen, die auf den tatsächlichen Fehler zeigen - nicht zu einer Lärmwand, die auch als Lichtshow durchgehen würde."
+items = [
+  "Prometheus- / Grafana- / Loki-Stacks",
+  "Alerting-Design (SLOs, Error Budgets, On-Call-Routing)",
+  "Distributed Tracing für Kubernetes-Workloads",
+  "Incident-Postmortems & Runbooks",
+]
+
+[[services.cards]]
+tag = "Security"
+title = "Hardening, das Ihr Team nicht ausbremst"
+text = "Praktische Sicherheitsarbeit: Angriffsfläche verkleinern, die echten Lücken schließen und Ihrem Team einen Prozess hinterlassen statt eines einmaligen Berichts."
+items = [
+  "Hardening-Audits für Server & Netzwerke",
+  "Review von Kubernetes-RBAC & Secrets-Management",
+  "Aufräumen von SSH, VPN & Zugriffsrechten",
+  "Unterstützung bei Incident Response & Forensik",
+]
+
+[[services.cards]]
+tag = "Softwareentwicklung"
+title = "Individuelle Entwicklung, wo Standardsoftware nicht mehr reicht"
+text = "Backend-Services, interne Tools und Integrationen in der Sprache, die Ihr Team ohnehin einsetzt - gebaut für den Betrieb, nicht nur für die Demo."
+items = [
+  "Backend-Services in Go, Node.js, Python, Ruby, PHP, Java",
+  "API-Design & Integrationen",
+  "Modernisierung von Altsystemen",
+  "Ruby-on-Rails-Anwendungen",
+]
+
+# Product names in the stack lists are not translated and live in the
+# template; only the group headings and three descriptive entries are here.
+[stack]
+eyebrow = "technologie"
+title = "Der Stack, den wir in Produktion betreiben"
+sub = "Keine Buzzword-Liste - das ist, was in aktuellen Projekten tatsächlich läuft und betreut wird. Keine Blockchain. Wir haben zweimal nachgesehen."
+cloud = "cloud & orchestrierung"
+virtualization = "virtualisierung & rechenzentrum"
+databases = "datenbanken"
+observability = "observability"
+systems = "betriebssysteme"
+languages = "sprachen"
+legacy = "legacy-support"
+network = "netzwerk & security"
+item_storage = "Ceph- / ZFS-Storage"
+item_firewall = "VPN / Firewalling"
+item_audits = "Security-Audits"
+
+[process]
+eyebrow = "so arbeiten wir"
+title = "Ein unkomplizierter Ablauf"
+sub = "Kein langwieriger Beschaffungsprozess. Die meisten Projekte starten innerhalb einer Woche nach dem ersten Gespräch - deutlich schneller, als sich die meisten Gremien auf eine Schriftart einigen."
+# Shown in the title bar of each step, followed by its number: "step 01".
+step = "schritt"
+
+[[process.steps]]
+title = "Technisches Review"
+text = "Ein kurzes Gespräch und ein Blick auf Ihr aktuelles Setup - Architektur, Datenbank, Cluster oder Codebasis. So verstehen wir, was wirklich los ist, bevor wir irgendetwas vorschlagen."
+
+[[process.steps]]
+title = "Angebot mit klarem Umfang"
+text = "Ein schriftlicher Leistungsumfang mit konkreten Ergebnissen und entweder einem Festpreis oder einer Schätzung auf Tagessatzbasis. Keine Retainer mit offenem Ende, es sei denn, Sie möchten einen."
+
+[[process.steps]]
+title = "Hands-on-Umsetzung"
+text = "Wir arbeiten in Ihren Repositories und Ihrer Infrastruktur, mit regelmäßigen Abstimmungen - keine Blackbox, die erst zur Deadline wieder auftaucht."
+
+[[process.steps]]
+title = "Übergabe & Dokumentation"
+text = "Runbooks, Diagramme und Wissenstransfer, damit Ihr Team betreiben kann, was wir gebaut haben - ohne dass wir in Rufbereitschaft bleiben müssen."
+
+[models]
+eyebrow = "zusammenarbeit"
+title = "So können Sie mit uns arbeiten"
+sub = "Wählen Sie die Form, die zum Problem passt - alle drei werden von denselben Senior Engineers betreut, die noch nicht gelernt haben, an zwei Orten gleichzeitig zu sein, aber daran arbeiten."
+# Shown in the title bar of each card, followed by "1/3".
+label = "modell"
+
+[[models.cards]]
+title = "Projekt"
+price = "fester Umfang"
+text = "Eine klar umrissene Aufgabe - eine Migration, ein Cluster-Aufbau, ein Security-Audit - vorab abgegrenzt und angeboten."
+
+[[models.cards]]
+title = "Laufende Betreuung"
+price = "monatlicher Retainer"
+text = "Kontinuierliche Betreuung von Infrastruktur und Datenbanken samt Rufbereitschaft für Teams, die einen Senior Engineer brauchen, ohne eine Vollzeitstelle zu besetzen."
+
+[[models.cards]]
+title = "Tagessatz"
+price = "pro Tag, kein Minimum"
+text = "Schnelle Hilfe bei einem konkreten Problem - ein Incident, ein Review oder eine festgefahrene Migration - abgerechnet nach tatsächlichem Aufwand."
+
+[about]
+eyebrow = "hintergrund"
+title = "Über uns"
+p1_html = 'BST Consult bietet <strong>seit 2010 praxisnahe Technologieberatung</strong> und arbeitet direkt mit den Teams der Kunden statt über eine große Lieferorganisation - oder überhaupt irgendetwas, bei dem das Wort "Synergie" mit ernster Miene ausgesprochen wird. Die Projekte reichen von Infrastruktur-Design über Kubernetes- und Cloud-Migration, Datenbankbetrieb, Observability und Security-Hardening bis zu individueller Softwareentwicklung.'
+p2 = "Der Ansatz ist pragmatisch: das richtige Werkzeug für das konkrete Problem wählen, Systeme langweilig und gut dokumentiert halten und für das Gelieferte geradestehen - statt es an ein Junior-Team weiterzureichen, sobald die Tinte unter dem Vertrag trocken ist."
+facts = "fakten"
+founded = "gegründet"
+style = "arbeitsweise"
+style_value = "direkt, senior-only"
+based = "standort"
+based_value = "remote-first"
+contact = "kontakt"
+
+[contact]
+tag = "ins gespräch kommen"
+title = "Erzählen Sie uns, wo es hakt"
+text = "Eine langsame Datenbank, ein Kubernetes-Cluster, den niemand ganz versteht, ein überfälliges Audit - beschreiben Sie es, und wir antworten aus einem echten Postfach, meist innerhalb eines Tages und niemals mit der Formulierung \"wie in meiner letzten E-Mail erwähnt\"."
+
+# What the invader says. "first" is always its first line; later lines are
+# picked at random from "fortunes". The list may have any length: lines
+# of the English list that are untranslatable puns are left out.
+[glitch]
+first = "Ich bin der wandernde Glitch -- fangen Sie mich, wenn Sie können."
+fortunes = [
+  "Irren ist menschlich, Vergeben liegt außerhalb des Funktionsumfangs des Betriebssystems.",
+  "Was eine Syntax hat, ist nicht benutzerfreundlich.",
+  "Jedes Programm dehnt sich aus, bis es den verfügbaren Speicher füllt.",
+  "Die Welt geht unter.  Bitte melden Sie sich ab.",
+  "Programmierer machen es Bit für Bit.",
+  "Wenn Ihre Prozedur 10 Parameter hat, haben Sie vermutlich welche vergessen.",
+  "Der Macintosh ist Xerox-Technologie in Bestform.",
+  "Hilfe!  Ich bin in einer PDP 11/70 gefangen!",
+  "Ihr Programm ist krank!  Erschießen Sie es und erlösen Sie es von seinem Speicher.",
+  "Swap-Lesefehler.  Sie verlieren den Verstand.",
+  "Echte Anwender hassen echte Programmierer.",
+  "Die Welt geht unter ... SICHERN SIE IHRE PUFFER!!!",
+  "Es ist einfacher, die Spezifikation an das Programm anzupassen als umgekehrt.",
+  "Reaktorfehler - core dumped!",
+  "Ein Elefant ist eine Maus mit Betriebssystem.",
+  "Es ist zehn Uhr; wissen Sie, wo Ihre Prozesse sind?",
+  "Alte Programmierer sterben nie, sie werden einfach Manager.",
+  "Gott ist real, sofern nicht als integer deklariert.",
+  "Programmierer sterben nie, sie gehen nur in der Verarbeitung verloren.",
+  "Der Fehler des einen sind die Daten des anderen.",
+  "Es gibt zwei Wege, fehlerfreie Programme zu schreiben; nur der dritte funktioniert.",
+  "Je weniger Zeit für die Planung, desto mehr Zeit zum Programmieren.",
+  "In der Informatik wird die mittlere Zeit bis zum Ausfall immer kürzer.",
+  "Wenn Sie glauben, das System läuft, fragen Sie jemanden, der auf einen Prompt wartet.",
+  "Jedes Programm, das richtig läuft, ist veraltet.",
+  "Festplatten reisen im Rudel.",
+  "Alle Konstanten sind Variablen.",
+  "Defekte Maschinen funktionieren einwandfrei, sobald der Techniker eintrifft.",
+  "Wäre Machiavelli Programmierer gewesen, hätte er für AT&T gearbeitet.",
+  "Als Computer finde ich Ihr Vertrauen in die Technik amüsant.",
+  "Ein Programm ist erst fehlerfrei, wenn der letzte Benutzer tot ist.",
+  "Ich bin der wandernde Glitch -- fangen Sie mich, wenn Sie können.",
+  "Hacker sind nur eine wandernde Lebensform mit einem Tropismus für Computer.",
+  "Ein angemessener Bootstrap ist ein Widerspruch in sich.",
+  "Warum ging das Römische Reich unter?  Was heißt Büroautomatisierung auf Latein?",
+]

@@ -7,7 +7,9 @@ one is added (see `todo/todo.md`).
 ## Current state
 
 - The live site is a plain directory on the web host. Deploying means
-  copying the contents of `dist/` into that directory over SSH.
+  copying the contents of `dist/` into that directory over SSH, including
+  the `bg/` and `de/` directories of the language versions. The first
+  deploy that has them creates the two directories.
 - Up to `v1.13.3` every deploy was done by hand, one file at a time.
 - The host, the account and the target path are not recorded in this
   repository. They come from the operator's SSH configuration and, for a
@@ -24,10 +26,16 @@ one is added (see `todo/todo.md`).
    backup inside the web root is itself published.
 4. A deploy is verified from the public internet, not from the host:
    - Fetch `https://bstconsult.com/?PageSpeed=off` and compare its
-     checksum with `dist/index.html`. Reason: the web server rewrites
-     HTML on the way out, so a plain fetch of `/` never matches the
-     source by size or checksum. The query parameter returns the stored
-     file.
+     checksum with `dist/index.html`; do the same for `/bg/` and `/de/`.
+     Reason: the web server rewrites HTML on the way out, so a plain
+     fetch of a page never matches the source by size or checksum. The
+     query parameter returns the stored file.
+   - Check the `Content-Type` header of `/bg/` and `/de/`: it must name
+     UTF-8 or no character set at all, and the Bulgarian page must read
+     correctly in a browser. Reason: these two pages are not plain ASCII,
+     and a character set in the header overrides the one the page
+     declares. On 2026-12-08 the live site answered `text/html` without
+     a character set.
    - Fetch every other file in `dist/` and compare checksums.
    - Run the same fetches before the deploy to have a baseline.
 5. A `deploy` Makefile target reads its destination from the environment

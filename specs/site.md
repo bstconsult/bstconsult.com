@@ -8,52 +8,67 @@ marked (linted).
 
 `make build` produces `dist/` with exactly these files (tested):
 
-| file in `dist/`        | built from             | served as                |
-|------------------------|------------------------|--------------------------|
-| `index.html`           | `src/page.html`        | `/`                      |
-| `robots.txt`           | `robots.txt`           | `/robots.txt`            |
-| `sitemap.xml`          | `sitemap.xml`          | `/sitemap.xml`           |
-| `favicon.ico`          | `assets/favicon.ico`   | `/favicon.ico`           |
-| `assets/logo-icon.png` | `assets/logo-icon.png` | `/assets/logo-icon.png`  |
+| file in `dist/`        | built from                       | served as               |
+|------------------------|----------------------------------|-------------------------|
+| `index.html`           | `src/page.html` + `i18n/en.toml` | `/`                     |
+| `bg/index.html`        | `src/page.html` + `i18n/bg.toml` | `/bg/`                  |
+| `de/index.html`        | `src/page.html` + `i18n/de.toml` | `/de/`                  |
+| `robots.txt`           | `robots.txt`                     | `/robots.txt`           |
+| `sitemap.xml`          | `sitemap.xml`                    | `/sitemap.xml`          |
+| `favicon.ico`          | `assets/favicon.ico`             | `/favicon.ico`          |
+| `assets/logo-icon.png` | `assets/logo-icon.png`           | `/assets/logo-icon.png` |
 
-- `favicon.ico` is served from the root because the page links to
-  `favicon.ico?v=2` relative to `/`.
+- The three pages are the language versions of one page: one template,
+  one text file per language. See `i18n.md`.
+- `favicon.ico` is served from the root because the pages link to
+  `/favicon.ico?v=2`.
 - `assets/invader.png` is not deployed. The sprite is embedded in the
   page as a `data:` URI; the file is kept as its source.
-- The logo in the top bar is loaded from `assets/logo-icon.png` (it was a
-  second embedded copy up to `v1.13.3`).
+- The logo in the top bar is loaded from `/assets/logo-icon.png` (it was
+  a second embedded copy up to `v1.13.3`).
 - No project file (specs, notes, tests, Makefile) is part of `dist/`.
   Reason: the repository root holds both, and nothing but the site may
   reach the web root.
 
 ## Rules
 
-1. The page is self-contained (tested). It loads no script, style, font,
-   image or frame from any other host, and its CSS has no `@import`.
-   Reason: no third-party request means no third-party tracking of
-   visitors, no supply-chain exposure, and a strict Content-Security-Policy
-   stays possible. Ordinary links (`<a href>`) to other sites are allowed.
-2. Every file the page loads exists in `dist/` (tested).
-3. Every `https://bstconsult.com/...` URL written in `index.html`,
-   `robots.txt` or `sitemap.xml` maps to a file in `dist/` (tested). This
-   covers the canonical link, Open Graph and Twitter images, the JSON-LD
-   block and the sitemap entries.
-4. The canonical URL is `https://bstconsult.com/` (tested).
-5. `sitemap.xml` lists only URLs under `https://bstconsult.com/`, and
-   `robots.txt` names `https://bstconsult.com/sitemap.xml` (tested).
-6. The page has a non-empty `<title>` (tested). Its `theme-color` meta
+"Page" means each of the three language versions.
+
+1. Every page is self-contained (tested). It loads no script, style,
+   font, image or frame from any other host, and its CSS has no
+   `@import`. Reason: no third-party request means no third-party
+   tracking of visitors, no supply-chain exposure, and a strict
+   Content-Security-Policy stays possible. Ordinary links (`<a href>`) to
+   other sites are allowed.
+2. Every file a page loads exists in `dist/` and is addressed by a path
+   that starts with `/` (tested). Reason: two of the pages live in a
+   subdirectory, where a relative path would point somewhere else.
+3. Every `https://bstconsult.com/...` URL written in a page, in
+   `robots.txt` or in `sitemap.xml` maps to a file in `dist/` (tested).
+   This covers the canonical and alternate links, Open Graph and Twitter
+   images, the JSON-LD block and the sitemap entries.
+4. The canonical URL of a page is its own URL (tested).
+5. `sitemap.xml` lists exactly the three pages, and `robots.txt` names
+   `https://bstconsult.com/sitemap.xml` (tested).
+6. Every page has a non-empty `<title>` (tested). Its `theme-color` meta
    tag carries the background colour of the default palette (tested), so
    the browser chrome matches the page before any script runs.
-7. `index.html` has no duplicate `id`, its inline JavaScript parses, its
+7. No built page has a duplicate `id`; its inline JavaScript parses, its
    JSON-LD block is valid JSON, and `tidy` reports no errors (linted).
    Tidy warnings are printed but do not fail the check.
-8. `index.html`, `robots.txt` and `sitemap.xml` have no tab characters, no
-   trailing whitespace and end with a newline (linted).
-9. The three files are plain ASCII (linted). Symbols in the markup are
-   written as entities (`&copy;`, `&middot;`, `&nbsp;`) and characters in
-   script as `\uXXXX` escapes. Reason: the look-alike characters the
-   glitch effect uses must never end up in the page copy by accident, and
-   the project keeps its text files free of typographic punctuation.
+8. The template, the language files, `robots.txt` and `sitemap.xml` have
+   no tab characters, no trailing whitespace and end with a newline
+   (linted).
+9. The template, `robots.txt`, `sitemap.xml` and the English text are
+   plain ASCII (linted), and so is the built English page (tested).
+   Symbols in the markup are written as entities (`&copy;`, `&middot;`,
+   `&nbsp;`) and characters in script as `\uXXXX` escapes. The other
+   language files may use only the letters of their language (`i18n.md`,
+   rule 5). Reason: the look-alike characters the glitch effect uses
+   must never end up in the page copy by accident, and the project keeps
+   its text files free of typographic punctuation.
+10. The language versions have the same markup and differ only in their
+    text (tested; `i18n.md`, rule 8).
 
 ## Behaviour of the page
 
@@ -64,6 +79,9 @@ the text glitch, the typed statistics) with a terminal-style presentation:
 a pixel field behind the page, a wordmark etched on a cell grid, tiled
 panes and a palette picker.
 
+The text of the page comes from the language files (`i18n.md`). Strings
+quoted below are the English ones.
+
 ### Look
 
 - One monospace system font stack for all text. No web fonts (rule 1).
@@ -71,7 +89,17 @@ panes and a palette picker.
   tile with a title bar, in the manner of a tiling window manager.
 - The top bar is a status line: logo, numbered section links
   (`1:services` .. `5:contact`, the section in view is highlighted), font
-  size, palette, animation switch.
+  size, palette, animation switch and the language flags (`i18n.md`).
+- The bar is a single row only when it is wider than 66 rem, which is
+  where the longest version, the German one, fits. Below that the section
+  links get a row of their own and scroll sideways if they have to. The
+  limits are container queries on the bar, in rem of the current font
+  size, so they follow the font size picker. Reason: viewport breakpoints
+  ignore the chosen font size, and between 47 and 66 rem the controls
+  were pushed off the screen. A browser without container queries gets
+  the same limits as viewport breakpoints.
+- A long word never widens the page: text may break inside a word, and
+  German headings are hyphenated on a phone.
 
 ### Palettes
 
@@ -124,6 +152,9 @@ panes and a palette picker.
   wordmark. A hit line flickers while one look-alike character sweeps
   along it and the text is then restored; a hit letter is etched again.
   Only one glitch runs at a time.
+- Latin letters, digits, Cyrillic letters and the German special letters
+  have look-alikes. Any other character is replaced by a block or a
+  symbol.
 - Clicking the invader breaks it into square pieces; it returns after
   2.2 seconds.
 - The fortune box is hidden from assistive technology. Reason: a live
@@ -154,6 +185,9 @@ panes and a palette picker.
 - Without JavaScript all copy is visible: nothing is hidden unless the
   script has marked the document with the `js` class.
 - Canvases are redrawn on resize and paused while the tab is hidden.
+- The page keeps four values in `localStorage`: `bst-theme`,
+  `bst-fontsize`, `bst-motion` and `bst-lang` (`i18n.md`). It sets no
+  cookie and sends nothing anywhere.
 
 ## Security note
 
@@ -161,3 +195,7 @@ panes and a palette picker.
   script, font or analytics tag needs a decision recorded here first.
 - The page uses inline `<style>` and `<script>`. A Content-Security-Policy
   for it needs hashes or nonces; `unsafe-inline` would defeat the purpose.
+  The inline script differs per language (it carries the fortunes), so
+  each page has its own hashes.
+- Text from the language files is escaped by the build for the place it
+  goes to; see the security note in `i18n.md`.

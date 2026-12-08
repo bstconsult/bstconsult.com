@@ -4,7 +4,8 @@
 
 Maintain the public website of BST Consult, served at
 `https://bstconsult.com/`. The site is a single static page that presents
-the company, its services and its contact details.
+the company, its services and its contact details, published in English,
+Bulgarian and German (`i18n.md`).
 
 ## Scope
 
@@ -24,13 +25,16 @@ Out of scope:
 ## Repository layout
 
 ```
-src/page.html       the page: markup, styles and scripts in one file
+src/page.html       the page template: markup, styles and scripts
+i18n/               the text of the page, one file per language
 robots.txt          crawler rules
 sitemap.xml         sitemap
 assets/             favicon.ico, logo-icon.png, and invader.png
                     (source image of a sprite embedded in the page)
-scripts/            lint_site.py - the checks behind `make lint`
+scripts/            build_site.py - builds the pages for `make build`
+                    lint_site.py - the checks behind `make lint`
 tests/              test_site.py - the tests behind `make test`
+                    boot_harness.js - runs a page's head script in node
 specs/ todo/ session/   project documentation (see ../AGENTS.md)
 dist/               build output, not committed
 ```
@@ -53,9 +57,11 @@ contents of `dist/` are ever deployed. See `site.md` for the mapping.
   Reason: it became a template for the language versions and is no
   longer a page a browser can open. `git log --follow src/page.html`
   shows its history.
-- The checks use only the Python standard library plus `node` and `tidy`.
-  Reason: the site has no package manifest, and a static page does not
-  justify one.
+- The build and the checks use only the Python standard library (3.11 or
+  newer, for `tomllib`) plus `node` and `tidy`. Reason: the site has no
+  package manifest, and a static page does not justify one. A template
+  engine was not added for the same reason: the build is a placeholder
+  substitution of about 200 lines.
 
 ## Versioning and commits
 

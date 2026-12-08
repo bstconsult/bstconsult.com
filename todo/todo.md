@@ -25,9 +25,26 @@ Markers: `- [ ]` not started, `- [~]` in progress, `- [x]` done.
 - [ ] review the redesign in a browser (`make run`) and collect changes
 - [x] make `terminal` (dark) the default palette, replacing the light
       default of v1.12.0 (specs/site.md, section Palettes)
+- [x] Bulgarian and German versions of the page, built from one template
+      and one text file per language (specs/i18n.md)
+- [x] switch between the versions with flag links in the top bar
+      (specs/i18n.md, section Switching)
+- [x] send a visitor who opens `/` to the version in their browser
+      language (specs/i18n.md, section Automatic choice)
+- [x] make the top bar wrap by its own width, so the controls stay on
+      screen at every width and font size (specs/site.md, section Look)
+- [ ] have the Bulgarian and German text read by a second native reader
+      (specs/i18n.md, Notes on the translations)
+- [ ] get the spelling of the company name and address as entered in the
+      Bulgarian register, then translate the legal line and the address in
+      the structured data (specs/i18n.md, What is not translated)
+- [ ] look at the three versions in Firefox and Safari: container
+      queries in the bar, flags, automatic choice
 - [ ] merge `redesign` into `master` and tag it `v2.0.0`
 - [ ] deploy `v2.0.0` (specs/deploy.md); `assets/logo-icon.png` is
-      already on the live site and unchanged
+      already on the live site and unchanged; `bg/` and `de/` are new
+      directories, and their character set must be checked after the
+      deploy
 
 ## Deploy
 

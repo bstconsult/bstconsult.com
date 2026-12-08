@@ -11,10 +11,10 @@ PYTHON ?= python3
 help: ## list the targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-8s %s\n", $$1, $$2}'
 
-build: ## assemble the deployable web root in dist/ (specs/site.md)
+build: ## build every language version and the web root in dist/ (specs/site.md)
 	@rm -rf $(DIST)
 	@mkdir -p $(DIST)/assets
-	@cp -p src/page.html $(DIST)/index.html
+	@$(PYTHON) -B scripts/build_site.py $(DIST)
 	@cp -p robots.txt sitemap.xml $(DIST)/
 	@cp -p assets/favicon.ico $(DIST)/favicon.ico
 	@cp -p assets/logo-icon.png $(DIST)/assets/logo-icon.png
