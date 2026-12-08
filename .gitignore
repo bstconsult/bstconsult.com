@@ -1,1 +1,11 @@
 .DS_Store
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# build output and caches
+dist/
+__pycache__/
