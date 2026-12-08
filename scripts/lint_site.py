@@ -6,8 +6,8 @@ nothing. Exits non-zero when any check fails.
 
 Checks:
 - formatting: no tabs, no trailing whitespace, final newline, ASCII only
-- index.html: no duplicate id attributes
-- index.html: tidy reports no errors (warnings are printed, not fatal)
+- src/page.html: no duplicate id attributes
+- src/page.html: tidy reports no errors (warnings are printed, not fatal)
 - inline scripts: JavaScript parses (node --check), JSON-LD parses
 - sitemap.xml: well-formed XML
 """
@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXT_FILES = ("index.html", "robots.txt", "sitemap.xml")
+TEXT_FILES = ("src/page.html", "robots.txt", "sitemap.xml")
 JS_TYPES = {"", "text/javascript", "application/javascript", "module"}
 JSON_TYPES = {"application/ld+json", "application/json"}
 REQUIRED_TOOLS = ("node", "tidy")
@@ -73,15 +73,15 @@ def check_formatting(errors):
 
 def check_page(errors):
     parser = PageParser()
-    parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+    parser.feed((ROOT / "src/page.html").read_text(encoding="utf-8"))
     parser.close()
 
     for name, count in sorted(Counter(parser.ids).items()):
         if count > 1:
-            errors.append(f"index.html: id \"{name}\" is used {count} times")
+            errors.append(f"src/page.html: id \"{name}\" is used {count} times")
 
     for kind, line, text in parser.scripts:
-        where = f"index.html:{line}: <script>"
+        where = f"src/page.html:{line}: <script>"
         if kind in JSON_TYPES:
             try:
                 json.loads(text)
@@ -105,7 +105,7 @@ def check_page(errors):
 
 def check_tidy(errors):
     result = subprocess.run(
-        ["tidy", "-q", "-e", "--show-warnings", "yes", "index.html"],
+        ["tidy", "-q", "-e", "--show-warnings", "yes", "src/page.html"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -115,7 +115,7 @@ def check_tidy(errors):
     for line in result.stderr.strip().splitlines():
         print(f"tidy: {line}")
     if result.returncode >= 2:
-        errors.append("index.html: tidy reported errors (see above)")
+        errors.append("src/page.html: tidy reported errors (see above)")
 
 
 def check_sitemap(errors):

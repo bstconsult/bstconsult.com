@@ -24,7 +24,7 @@ Out of scope:
 ## Repository layout
 
 ```
-index.html          the page: markup, styles and scripts in one file
+src/page.html       the page: markup, styles and scripts in one file
 robots.txt          crawler rules
 sitemap.xml         sitemap
 assets/             favicon.ico, logo-icon.png, and invader.png
@@ -46,10 +46,13 @@ contents of `dist/` are ever deployed. See `site.md` for the mapping.
   version is kept. Reason: the earlier copy lived as a nested repository
   inside the host operations notes, had no remote and no build or check
   targets.
-- The sources stay in the repository root rather than moving into a
-  subdirectory. Reason: it keeps `git log` and `git blame` continuous
-  across the import. `dist/` is what separates site files from project
-  files.
+- The sources stayed in the repository root across the import. Reason:
+  it kept `git log` and `git blame` continuous. `dist/` is what separates
+  site files from project files.
+- On 2026-12-08 the page moved from `index.html` to `src/page.html`.
+  Reason: it became a template for the language versions and is no
+  longer a page a browser can open. `git log --follow src/page.html`
+  shows its history.
 - The checks use only the Python standard library plus `node` and `tidy`.
   Reason: the site has no package manifest, and a static page does not
   justify one.

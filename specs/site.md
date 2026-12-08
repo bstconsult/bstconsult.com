@@ -10,7 +10,7 @@ marked (linted).
 
 | file in `dist/`        | built from             | served as                |
 |------------------------|------------------------|--------------------------|
-| `index.html`           | `index.html`           | `/`                      |
+| `index.html`           | `src/page.html`        | `/`                      |
 | `robots.txt`           | `robots.txt`           | `/robots.txt`            |
 | `sitemap.xml`          | `sitemap.xml`          | `/sitemap.xml`           |
 | `favicon.ico`          | `assets/favicon.ico`   | `/favicon.ico`           |

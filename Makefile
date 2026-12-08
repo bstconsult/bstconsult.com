@@ -14,7 +14,8 @@ help: ## list the targets
 build: ## assemble the deployable web root in dist/ (specs/site.md)
 	@rm -rf $(DIST)
 	@mkdir -p $(DIST)/assets
-	@cp -p index.html robots.txt sitemap.xml $(DIST)/
+	@cp -p src/page.html $(DIST)/index.html
+	@cp -p robots.txt sitemap.xml $(DIST)/
 	@cp -p assets/favicon.ico $(DIST)/favicon.ico
 	@cp -p assets/logo-icon.png $(DIST)/assets/logo-icon.png
 	@echo "built $(DIST)/"
