@@ -8,7 +8,7 @@ Markers: `- [ ]` not started, `- [~]` in progress, `- [x]` done.
 - [x] add the project scaffold: AGENTS.md, Makefile, specs, todo, session
 - [x] add `make lint` and `make test` for the built web root (specs/site.md)
 - [x] set `origin` to the GitHub repository
-- [ ] first push of `master` and the tags to `origin`
+- [x] first push of `master` and the tags to `origin`
 - [ ] tag the untagged releases `v1.11.0`, `v1.12.0`, `v1.13.0`,
       `v1.13.1`, `v1.13.2`, `v1.13.3` on their commits (specs/overview.md)
 - [ ] install `gitleaks` as a pre-commit hook in this clone

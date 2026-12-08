@@ -21,11 +21,15 @@
   (`tests/test_site.py`, 10 tests). `make check` passes on `v1.13.3`
   without any change to the site files.
 - Set `origin` to `git@github.com:bstconsult/bstconsult.com.git`. The
-  GitHub repository is public and was empty. Nothing has been pushed.
+  GitHub repository is public and was empty.
 - Scanned the full history with `gitleaks git .`: no leaks. A manual pass
   over `git log -p` found no credentials, IP addresses or internal URLs;
   the only addresses are the commit author's, the site contact address,
   and one earlier contact address that was shown on the page in `v1.11.0`.
+- Pushed `master` (2566fff, the scaffold commit on top of `v1.13.3`) and
+  all 41 tags to `origin`. `master` tracks `origin/master` and is the
+  default branch on GitHub. The remote head and tag count match the
+  local repository.
 
 ## Decisions
 
@@ -46,7 +50,6 @@
 
 ## Still open
 
-- First push to `origin` (public repository).
 - Six released versions have no tag (`v1.11.0` .. `v1.13.3`).
 - The earlier copy of the site repository still exists; until it is
   retired, changes must be made here only.
@@ -76,8 +79,8 @@ one is missing.
 
 ## Next step
 
-Push `master` and the tags to `origin` once that is requested, then tag
-the six untagged releases.
+Tag the six untagged releases `v1.11.0` .. `v1.13.3` on their commits
+and push the tags, then retire the earlier copy of the site repository.
 
 ## Security note
 
