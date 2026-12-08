@@ -5,7 +5,7 @@ Run through `make lint`. Reads the sources in the project root and writes
 nothing. Exits non-zero when any check fails.
 
 Checks:
-- formatting: no tabs, no trailing whitespace, final newline
+- formatting: no tabs, no trailing whitespace, final newline, ASCII only
 - index.html: no duplicate id attributes
 - index.html: tidy reports no errors (warnings are printed, not fatal)
 - inline scripts: JavaScript parses (node --check), JSON-LD parses
@@ -66,6 +66,9 @@ def check_formatting(errors):
                 errors.append(f"{name}:{number}: tab character")
             if line != line.rstrip():
                 errors.append(f"{name}:{number}: trailing whitespace")
+            if not line.isascii():
+                errors.append(f"{name}:{number}: non-ASCII character "
+                              "(use an entity in HTML, an escape in script)")
 
 
 def check_page(errors):

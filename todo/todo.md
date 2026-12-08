@@ -17,8 +17,17 @@ Markers: `- [ ]` not started, `- [~]` in progress, `- [x]` done.
 
 ## Site
 
-- [ ] write down the intended behaviour of the interactive parts of the
-      page before the next change to them (specs/site.md)
+- [x] write down the intended behaviour of the interactive parts of the
+      page (specs/site.md, section Behaviour of the page)
+- [x] rewrite the page on branch `redesign`: pixel field, etched
+      wordmark, palette picker with wipe, tiled panes, combined with the
+      invader, fortunes, bolt and glitch, typed text (specs/site.md)
+- [ ] review the redesign in a browser (`make run`) and collect changes
+- [ ] decide the default palette: `paper` (light, as since v1.12.0) or
+      one of the dark ones
+- [ ] merge `redesign` into `master` and tag it `v2.0.0`
+- [ ] deploy `v2.0.0` (specs/deploy.md); `assets/logo-icon.png` is
+      already on the live site and unchanged
 
 ## Deploy
 
