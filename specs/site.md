@@ -41,7 +41,9 @@ marked (linted).
 4. The canonical URL is `https://bstconsult.com/` (tested).
 5. `sitemap.xml` lists only URLs under `https://bstconsult.com/`, and
    `robots.txt` names `https://bstconsult.com/sitemap.xml` (tested).
-6. The page has a non-empty `<title>` (tested).
+6. The page has a non-empty `<title>` (tested). Its `theme-color` meta
+   tag carries the background colour of the default palette (tested), so
+   the browser chrome matches the page before any script runs.
 7. `index.html` has no duplicate `id`, its inline JavaScript parses, its
    JSON-LD block is valid JSON, and `tidy` reports no errors (linted).
    Tidy warnings are printed but do not fail the check.
@@ -73,11 +75,17 @@ panes and a palette picker.
 
 ### Palettes
 
-- Five palettes: `paper` and `sand` (light), `terminal`, `amber` and `ice`
-  (dark). `paper` and `terminal` carry the light and dark colours of
+- Five palettes: `terminal`, `amber` and `ice` (dark), `paper` and `sand`
+  (light). `terminal` and `paper` carry the dark and light colours of
   `v1.13.3`.
-- `paper` is the default. Reason: light became the default in `v1.12.0`
-  and the redesign does not reverse that.
+- `terminal` is the default. Reason: the redesign is built around the
+  dark terminal look, and the pixel field and the etched wordmark read
+  best on it. This replaces the light default that `v1.12.0` introduced.
+- The default is the base of the stylesheet (`:root`), so it also applies
+  without JavaScript. The other palettes are overrides selected by the
+  `data-theme` attribute.
+- A stored choice wins over the default: a visitor who picked the light
+  theme earlier keeps `paper`.
 - The choice is stored in `localStorage` under `bst-theme`. The old values
   `light` and `dark` are read as `paper` and `terminal`.
 - Changing the palette opens the new colours from the centre line outwards

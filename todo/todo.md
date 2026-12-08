@@ -23,8 +23,8 @@ Markers: `- [ ]` not started, `- [~]` in progress, `- [x]` done.
       wordmark, palette picker with wipe, tiled panes, combined with the
       invader, fortunes, bolt and glitch, typed text (specs/site.md)
 - [ ] review the redesign in a browser (`make run`) and collect changes
-- [ ] decide the default palette: `paper` (light, as since v1.12.0) or
-      one of the dark ones
+- [x] make `terminal` (dark) the default palette, replacing the light
+      default of v1.12.0 (specs/site.md, section Palettes)
 - [ ] merge `redesign` into `master` and tag it `v2.0.0`
 - [ ] deploy `v2.0.0` (specs/deploy.md); `assets/logo-icon.png` is
       already on the live site and unchanged

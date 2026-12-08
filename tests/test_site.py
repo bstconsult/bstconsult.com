@@ -32,6 +32,8 @@ LOADING_RELS = {
 }
 
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")\s]+)", re.IGNORECASE)
+# The first rule that starts with :root holds the default palette.
+DEFAULT_BG = re.compile(r":root[^{]*\{[^}]*?--bg:\s*(#[0-9a-fA-F]{6})\s*;")
 OWN_URL = re.compile(re.escape(ORIGIN) + r"(/[^\s\"'<>)]*)?")
 
 
@@ -42,6 +44,7 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.loads = []       # (tag, url)
         self.canonical = []
+        self.theme_color = []
         self.title = []
         self.css = []
         self._in = None
@@ -60,6 +63,8 @@ class PageParser(HTMLParser):
                     self.loads.append((tag, parts[0]))
         if attrs.get("style"):
             self.css.append(attrs["style"])
+        if tag == "meta" and attrs.get("name") == "theme-color":
+            self.theme_color.append(attrs.get("content"))
         if tag == "link" and attrs.get("href"):
             rels = set((attrs.get("rel") or "").lower().split())
             if "canonical" in rels:
@@ -151,6 +156,11 @@ class SiteTest(unittest.TestCase):
 
     def test_canonical_url(self):
         self.assertEqual(self.page.canonical, [ORIGIN + "/"])
+
+    def test_theme_color_is_the_default_palette_background(self):
+        match = DEFAULT_BG.search("\n".join(self.page.css))
+        self.assertIsNotNone(match, "no --bg in the :root palette")
+        self.assertEqual(self.page.theme_color, [match.group(1)])
 
     def test_sitemap_lists_only_own_urls(self):
         root = ET.parse(DIST / "sitemap.xml").getroot()

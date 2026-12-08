@@ -10,7 +10,7 @@
 <meta name="author" content="BST Consult" />
 <link rel="canonical" href="https://bstconsult.com/" />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#0b0d10" />
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon" />
 <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon" />
 <meta property="og:type" content="website" />
@@ -49,12 +49,12 @@
 <script>
 (function () {
   var root = document.documentElement;
-  var themes = ['paper', 'sand', 'terminal', 'amber', 'ice'];
+  var themes = ['terminal', 'amber', 'ice', 'paper', 'sand'];
   var legacy = { light: 'paper', dark: 'terminal' };
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   var theme = load('bst-theme');
   theme = legacy[theme] || theme;
-  root.setAttribute('data-theme', themes.indexOf(theme) >= 0 ? theme : 'paper');
+  root.setAttribute('data-theme', themes.indexOf(theme) >= 0 ? theme : 'terminal');
   var size = load('bst-fontsize');
   root.setAttribute('data-fontsize', size === 'm' || size === 'l' ? size : 's');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,11 +63,31 @@
 })();
 </script>
 <style>
-  :root {
+  :root, html[data-theme="terminal"] {
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
     --wrap: 66rem;
     --bar-h: 3.5rem;
 
+    --bg: #0b0d10;
+    --bg-raised: #12151a;
+    --bg-sunk: #07090b;
+    --line: #23282f;
+    --line-strong: #3a424c;
+    --text: #e7eaed;
+    --text-dim: #97a1ab;
+    --accent: #5ee6a8;
+    --accent-ink: #06130d;
+    --accent-soft: rgba(94, 230, 168, 0.1);
+    --header-bg: rgba(11, 13, 16, 0.84);
+    --f-dim: #173326;
+    --f-mid: #2c7453;
+    --f-lit: #5ee6a8;
+    --f-hover: #9af0c8;
+    --f-crest: #d9fbea;
+    --invader-filter: hue-rotate(32deg) saturate(0.75) brightness(1.05);
+    --glow: rgba(94, 230, 168, 0.45);
+  }
+  html[data-theme="paper"] {
     --bg: #ffffff;
     --bg-raised: #f6f8f8;
     --bg-sunk: #eef2f1;
@@ -106,26 +126,6 @@
     --f-crest: #532306;
     --invader-filter: hue-rotate(-98deg) saturate(1.5) brightness(0.72);
     --glow: rgba(162, 71, 15, 0.35);
-  }
-  html[data-theme="terminal"] {
-    --bg: #0b0d10;
-    --bg-raised: #12151a;
-    --bg-sunk: #07090b;
-    --line: #23282f;
-    --line-strong: #3a424c;
-    --text: #e7eaed;
-    --text-dim: #97a1ab;
-    --accent: #5ee6a8;
-    --accent-ink: #06130d;
-    --accent-soft: rgba(94, 230, 168, 0.1);
-    --header-bg: rgba(11, 13, 16, 0.84);
-    --f-dim: #173326;
-    --f-mid: #2c7453;
-    --f-lit: #5ee6a8;
-    --f-hover: #9af0c8;
-    --f-crest: #d9fbea;
-    --invader-filter: hue-rotate(32deg) saturate(0.75) brightness(1.05);
-    --glow: rgba(94, 230, 168, 0.45);
   }
   html[data-theme="amber"] {
     --bg: #100c06;
@@ -169,10 +169,10 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { font-size: 16px; color-scheme: light; scroll-padding-top: calc(var(--bar-h) + 1rem); }
+  html { font-size: 16px; color-scheme: dark; scroll-padding-top: calc(var(--bar-h) + 1rem); }
   html[data-fontsize="m"] { font-size: 18px; }
   html[data-fontsize="l"] { font-size: 20px; }
-  html[data-theme="terminal"], html[data-theme="amber"], html[data-theme="ice"] { color-scheme: dark; }
+  html[data-theme="paper"], html[data-theme="sand"] { color-scheme: light; }
   @media (prefers-reduced-motion: no-preference) {
     html:not(.motion-off) { scroll-behavior: smooth; }
   }
@@ -750,13 +750,13 @@
         <button type="button" class="ctl" data-size="l" aria-pressed="false" title="Large text">A</button>
       </div>
       <div class="theme-picker">
-        <button type="button" id="theme-toggle" class="ctl" aria-expanded="false" aria-controls="theme-menu" aria-label="Change the colour theme" title="Change the colour theme"><span class="sw" aria-hidden="true"></span><span id="theme-name">paper</span></button>
+        <button type="button" id="theme-toggle" class="ctl" aria-expanded="false" aria-controls="theme-menu" aria-label="Change the colour theme" title="Change the colour theme"><span class="sw" aria-hidden="true"></span><span id="theme-name">terminal</span></button>
         <div id="theme-menu" class="theme-menu" hidden>
-          <button type="button" data-theme-choice="paper" aria-pressed="false"><span class="sw" aria-hidden="true"></span>paper</button>
-          <button type="button" data-theme-choice="sand" aria-pressed="false"><span class="sw" aria-hidden="true"></span>sand</button>
           <button type="button" data-theme-choice="terminal" aria-pressed="false"><span class="sw" aria-hidden="true"></span>terminal</button>
           <button type="button" data-theme-choice="amber" aria-pressed="false"><span class="sw" aria-hidden="true"></span>amber</button>
           <button type="button" data-theme-choice="ice" aria-pressed="false"><span class="sw" aria-hidden="true"></span>ice</button>
+          <button type="button" data-theme-choice="paper" aria-pressed="false"><span class="sw" aria-hidden="true"></span>paper</button>
+          <button type="button" data-theme-choice="sand" aria-pressed="false"><span class="sw" aria-hidden="true"></span>sand</button>
         </div>
       </div>
       <button type="button" id="motion-toggle" class="ctl" aria-pressed="false" aria-label="Turn off animations" title="Toggle animations">
@@ -1135,7 +1135,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var THEMES = ['paper', 'sand', 'terminal', 'amber', 'ice'];
+  var THEMES = ['terminal', 'amber', 'ice', 'paper', 'sand'];
 
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -1606,7 +1606,7 @@
     wordmark.recolor();
   }
   function setTheme(theme, save) {
-    if (THEMES.indexOf(theme) < 0) theme = 'paper';
+    if (THEMES.indexOf(theme) < 0) theme = 'terminal';
     if (save) store('bst-theme', theme);
     if (save && !motionOff && document.startViewTransition) {
       document.startViewTransition(function () { applyTheme(theme); });
