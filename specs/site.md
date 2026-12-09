@@ -72,8 +72,8 @@ marked (linted).
 
 ## Behaviour of the page
 
-This describes the redesign made on 2026-12-08 (branch `redesign`, not yet
-released). It keeps every sentence of the `v1.13.3` copy and combines the
+This describes the redesign made on 2026-12-08 and released as `v2.0.0` on
+2026-12-09. It keeps every sentence of the `v1.13.3` copy and combines the
 effects of that version (the wandering invader, its fortunes, the bolt and
 the text glitch, the typed statistics) with a terminal-style presentation:
 a pixel field behind the page, a wordmark etched on a cell grid, tiled

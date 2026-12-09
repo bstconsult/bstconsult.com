@@ -40,17 +40,21 @@ Markers: `- [ ]` not started, `- [~]` in progress, `- [x]` done.
       the structured data (specs/i18n.md, What is not translated)
 - [ ] look at the three versions in Firefox and Safari: container
       queries in the bar, flags, automatic choice
-- [ ] merge `redesign` into `master` and tag it `v2.0.0`
-- [ ] deploy `v2.0.0` (specs/deploy.md); `assets/logo-icon.png` is
+- [ ] delete the merged local branch `redesign`
+- [x] merge `redesign` into `master` and tag it `v2.0.0`
+- [x] deploy `v2.0.0` (specs/deploy.md); `assets/logo-icon.png` is
       already on the live site and unchanged; `bg/` and `de/` are new
       directories, and their character set must be checked after the
       deploy
 
 ## Deploy
 
-- [ ] decide between a manual deploy and a `make deploy` target, and
-      where backups are kept (specs/deploy.md, section Open)
-- [ ] add a `make deploy` target that meets specs/deploy.md
+- [x] decide where backups are kept: outside the web root
+      (specs/deploy.md, requirement 3)
+- [ ] decide between a manual deploy and a `make deploy` target
+      (specs/deploy.md, section Open)
+- [ ] add a `make deploy` target that meets specs/deploy.md, following
+      its section Procedure
 - [ ] add a `make verify` target: compare the live files with `dist/`
       using the checks in specs/deploy.md requirement 4
 
